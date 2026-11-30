@@ -32,7 +32,7 @@ export const volunteering = [
 export const skills: { title: string; items: string[] }[] = [
   {
     title: "Languages",
-    items: ["Java", "C#", "SQL", "JavaScript / TypeScript", "YAML"],
+    items: ["Java", "C#", "SQL", "JavaScript / TypeScript", "Kotlin", "YAML"],
   },
   {
     title: "Frameworks & Platforms",
@@ -41,6 +41,7 @@ export const skills: { title: string; items: string[] }[] = [
       ".NET Core / .NET MVC",
       "React",
       "Next.js",
+      "React Native / Expo",
       "AngularJS",
       "OpenAPI / gRPC",
       "ELK Stack",
@@ -55,13 +56,14 @@ export const skills: { title: string; items: string[] }[] = [
       "Docker / Kubernetes / Terraform",
       "Jenkins / GitLab CI / GitHub Actions",
       "Kafka",
+      "Stripe (payments, webhooks, subscriptions)",
       "DataDog / Grafana / Prometheus / ELK Stack",
       "SonarQube (code quality & static analysis)",
     ],
   },
   {
     title: "Databases",
-    items: ["SQL Server", "MongoDB", "Redis"],
+    items: ["SQL Server", "PostgreSQL / Supabase", "MongoDB", "Redis"],
   },
   {
     title: "Practices",
@@ -81,6 +83,8 @@ export type Project = {
   slug: string;
   title: string;
   image: string;
+  /** Intrinsic image size; defaults to square (or 630×500 for pixel art). */
+  imageSize?: { width: number; height: number };
   /** Pixel art should not be smoothed when scaled. */
   pixelArt?: boolean;
   featured?: boolean;
@@ -91,6 +95,23 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "summonink",
+    title: "SummonInk",
+    image: "/projects/summonink.webp",
+    imageSize: { width: 800, height: 600 },
+    featured: true,
+    description: [
+      "Founder and sole engineer of SummonInk, a hardware startup making reusable, battery-free NFC e-paper tokens for tabletop card games. Tap a phone to a token and new art appears, replacing piles of single-use cardboard tokens.",
+      "Built the full product: an Android app (React Native/Expo with a custom Kotlin module) that speaks the display's low-level ISO-DEP protocol, compresses images with LZO, and traces every write to tune transfer speed; a Next.js storefront and gallery of 150+ original token designs across 8 games; and an image pipeline that dithers art down to the panel's 4-color 128×296 screen.",
+      "Took it from idea to launch-ready business: Stripe checkout with signed webhooks, idempotent payments, and database row locking so the limited 10-pack Founder's Edition can never oversell; a Supabase back office for inventory, unit economics, refunds, and packaging labels; plus accounts, a Discord community, and privacy-first analytics.",
+    ],
+    stack: ["Next.js", "TypeScript", "React Native / Expo", "Kotlin", "NFC", "Supabase", "Stripe", "Vercel"],
+    links: [
+      { label: "Visit SummonInk", href: "https://summonink.com/", event: "Project SummonInk" },
+      { label: "Get the Android App", href: "https://summonink.com/app", event: "Project SummonInk App" },
+    ],
+  },
   {
     slug: "veym-membership",
     title: "VEYM Membership Platform",

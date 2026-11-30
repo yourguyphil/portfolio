@@ -141,8 +141,8 @@ export default function Home() {
                       <Image
                         src={p.image}
                         alt={`${p.title} logo`}
-                        width={p.pixelArt ? 630 : 280}
-                        height={p.pixelArt ? 500 : 280}
+                        width={p.imageSize?.width ?? (p.pixelArt ? 630 : 280)}
+                        height={p.imageSize?.height ?? (p.pixelArt ? 500 : 280)}
                         sizes="(max-width: 768px) 80vw, 280px"
                       />
                     </div>
