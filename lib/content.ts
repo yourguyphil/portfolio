@@ -96,23 +96,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "summonink",
-    title: "SummonInk",
-    image: "/projects/summonink.webp",
-    imageSize: { width: 800, height: 600 },
-    featured: true,
-    description: [
-      "Founder and sole engineer of SummonInk, a hardware startup making reusable, battery-free NFC e-paper tokens for tabletop card games. Tap a phone to a token and new art appears, replacing piles of single-use cardboard tokens.",
-      "Built the full product: an Android app (React Native/Expo with a custom Kotlin module) that speaks the display's low-level ISO-DEP protocol, compresses images with LZO, and traces every write to tune transfer speed; a Next.js storefront and gallery of 150+ original token designs across 8 games; and an image pipeline that dithers art down to the panel's 4-color 128×296 screen.",
-      "Took it from idea to launch-ready business: Stripe checkout with signed webhooks, idempotent payments, and database row locking so the limited 10-pack Founder's Edition can never oversell; a Supabase back office for inventory, unit economics, refunds, and packaging labels; plus accounts, a Discord community, and privacy-first analytics.",
-    ],
-    stack: ["Next.js", "TypeScript", "React Native / Expo", "Kotlin", "NFC", "Supabase", "Stripe", "Vercel"],
-    links: [
-      { label: "Visit SummonInk", href: "https://summonink.com/", event: "Project SummonInk" },
-      { label: "Get the Android App", href: "https://summonink.com/app", event: "Project SummonInk App" },
-    ],
-  },
-  {
     slug: "veym-membership",
     title: "VEYM Membership Platform",
     image: "/projects/veym-membership.webp",
@@ -190,6 +173,22 @@ export const projects: Project[] = [
     links: [
       { label: "Play Simple RTS", href: "https://simple-rts.com", event: "Project Simple RTS" },
       { label: "itch.io", href: "https://averagearchmage.itch.io/simple-rts", event: "Project Simple RTS itch" },
+    ],
+  },
+  {
+    slug: "summonink",
+    title: "SummonInk",
+    image: "/projects/summonink.webp",
+    imageSize: { width: 800, height: 600 },
+    featured: true,
+    description: [
+      "Founder and sole engineer of SummonInk: reusable, battery-free NFC e-paper tokens for tabletop games. Tap a phone to rewrite the art—no more piles of cardboard tokens.",
+      "Built the Android writer app, a Next.js storefront with a token marketplace of 150+ designs across 8 games, and Stripe checkout with inventory locking for a limited Founder's Edition.",
+    ],
+    stack: ["Next.js", "TypeScript", "React Native / Expo", "Kotlin", "NFC", "Supabase", "Stripe", "Vercel"],
+    links: [
+      { label: "Visit SummonInk", href: "https://summonink.com/", event: "Project SummonInk" },
+      { label: "Get the Android App", href: "https://summonink.com/app", event: "Project SummonInk App" },
     ],
   },
 ];
